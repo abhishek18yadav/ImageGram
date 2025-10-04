@@ -1,0 +1,30 @@
+{
+  "name": "imagegram",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "npx nodemon src/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abhishek18yadav/ImageGram.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/abhishek18yadav/ImageGram/issues"
+  },
+  "homepage": "https://github.com/abhishek18yadav/ImageGram#readme",
+  "description": "",
+  "dependencies": {
+    "cloudinary": "^1.41.3",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "mongoose": "^8.18.1",
+    "multer": "^2.0.2",
+    "multer-storage-cloudinary": "^4.0.0",
+    "nodemon": "^3.1.10"
+  }
+}
