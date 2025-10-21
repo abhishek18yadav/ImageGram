@@ -1,9 +1,12 @@
 import express from 'express';
-import { getProfile } from '../../controller/userController.js';
-
+import { getProfile, signup ,signin} from '../../controller/userController.js';
+import {zodSignupSchema} from '../../validators/zodSignupSchema.js'
+import { validate } from '../../validators/zodValidators.js';
+import { zodSigninSchema } from '../../validators/zodSigninSchema.js';
 const router = express.Router();
 
-router.use('/profile', getProfile);
-
+router.get('/profile', getProfile);
+router.post('/signup', validate(zodSignupSchema), signup);
+router.post('/signin', validate(zodSigninSchema), signin);
 
 export default router;

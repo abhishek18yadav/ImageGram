@@ -3,7 +3,12 @@ import { getAllPostsServices,deletePostServices } from "../services/postService.
 export async function createPost(req, res) {
     
     console.log(req.file);// req.file.loc
-
+    if (!req.file ) {
+        return res.status(400).json({
+            success: false,
+            message: "Image is required"
+        });
+    }
     const post = await createPostService({
         caption: req.body.caption,
         image: req.file.location

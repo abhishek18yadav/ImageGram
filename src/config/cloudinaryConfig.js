@@ -17,10 +17,23 @@ cloudinary.config({
     params: {
         folder: 'my-project-images',
         public_id: (req, file) => {
+            
             const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
             // cb(undefined, file.fieldname + "-" + uniqueSuffix + "." + file.mimetype.split("/")[1]);
             return file.fieldname + "-" + uniqueSuffix;
         }
     }
  });
-export const parser = multer({ storage: storage });
+export const parser = multer({
+    storage: storage,
+    fileFilter: (req, file, cb) => {
+        if (!file) {
+            console.log(file);
+            return cb(new Error("File not found"),false);
+        }
+        if (file.mimetype !== "image/jpeg" && file.mimetype !== "image/png") {
+            return cb(new Error("File type not supported"),false);
+        }
+        cb(null, true);
+    }
+});
