@@ -1,5 +1,6 @@
 import { createUser, findUserByEmail } from "../repositiories/userRepository.js"
 import { generateJwtToken } from "../utils/jwt.js";
+import bcrypt from 'bcrypt'
  export async function signupUserService (user){
      try {
          const newUser = createUser(user);
@@ -32,7 +33,7 @@ export async function signinUserService(userDetails) {
                 message:"Invalid Password"
             }
         }
-        const token = generateJwtToken({ email: user.email, _id: user._id, username: user.username });
+        const token = generateJwtToken({ email: user.email, _id: user._id, username: user.username,role:user.role|| "user" });
         return token;
     } catch (error) {
         throw error;

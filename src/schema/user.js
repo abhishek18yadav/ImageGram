@@ -21,6 +21,11 @@ const userSchema = new Schema({
             message: 'Please enter a valid email'
         }
     },
+    role: {
+        type: String,
+        default: "user",
+        enum: ["user", "admin"]
+    },
     password: {
         type: String,
         required: true,

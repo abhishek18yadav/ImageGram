@@ -1,5 +1,5 @@
-import { checkIfUserExist } from "../services/userServices";
-import { verifyJWT } from "../utils/jwt";
+import { checkIfUserExist } from "../services/userServices.js";
+import { verifyJWT } from "../utils/jwt.js";
 
 export const isAuthenticated = async (req, res, next) => {
     const token = req.headers["x-access-token"];
@@ -28,4 +28,14 @@ export const isAuthenticated = async (req, res, next) => {
             message: "invalid Token"
         });
     }
+}
+
+export const isAdmin = async (req, res,next) => {
+    if (req.user.role !== "admin") {
+        return res.status(403).json({
+            success: false,
+            message: "unauthorized"
+        });
+    }
+    next();
 }

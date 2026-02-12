@@ -1,5 +1,5 @@
 import jwt from 'jsonwebtoken';
-import { API_SECRET } from '../config/serverconfig';
+import { API_SECRET } from '../config/serverconfig.js';
 
 export const generateJwtToken = (user)=>{
     const payload = {
